@@ -87,6 +87,16 @@ t("grid","layout","그리드","Grid",
   "강의 카드를 데스크탑은 3열, 모바일은 1열 그리드로 배치해 줘",
   """<div class="grid-mini"><i></i><i></i><i></i><i></i></div>""")
 
+t("alignment","layout","그리드 정렬","Grid alignment",
+  "요소의 위치와 간격을 16px처럼 일정한 기준선에 맞추는 정렬 규칙이에요. 카드를 몇 열로 나누는 그리드와 함께 쓰면, 칸 안의 위치까지 반듯해져요.",
+  "모든 요소를 16px 그리드 정렬 기준선에 맞춰 줘",
+  """<div class="align-demo" data-widget="align">
+  <div class="align-board">
+    <i class="a"></i><i class="b"></i><i class="c"></i>
+  </div>
+  <button type="button" class="mini-btn" data-snap>16px에 맞추기</button>
+</div>""")
+
 t("responsive","layout","반응형","Responsive",
   "휴대폰, 태블릿, 컴퓨터 화면 너비에 따라 레이아웃이 저절로 맞춰지는 설계예요.",
   "390px 휴대폰과 1280px 데스크탑 모두에서 깨지지 않게 반응형으로 맞춰 줘",
@@ -226,6 +236,14 @@ t("button","input","버튼 · CTA","Button / CTA",
   "메인 CTA는 토스 블루, 흰 글씨, 둥근 모서리로 만들고 하단에 고정해 줘",
   """<div class="cta-row"><button type="button" class="cta-main">신청하기</button><button type="button" class="cta-sub">둘러보기</button></div>""")
 
+t("affordance","input","어포던스","Affordance",
+  "버튼처럼 누를 수 있다는 것을 모양과 상태로 알려 주는 시각적 단서예요. 평평한 글자와 볼록한 버튼이 한눈에 구분되면 어디를 눌러야 할지 바로 알아요.",
+  "누를 수 있는 요소에만 어포던스를 넣어 줘",
+  """<div class="aff-demo" data-widget="affordance">
+  <span class="aff-flat">안내 문구</span>
+  <button type="button" class="aff-btn">눌러 보세요</button>
+</div>""")
+
 t("toggle","input","토글","Toggle",
   "켜고 끄는 스위치예요. 알림 켜기처럼 두 가지 상태만 있을 때 써요.",
   "알림 받기 항목에 토글 스위치를 넣고, 켜고 끈 상태가 분명하게 보이게 해 줘",
@@ -331,9 +349,19 @@ t("spacing","style","패딩 · 마진","Padding / Margin",
   """<div><div class="box-out"><div class="box-in"><div class="box-core">내용</div></div></div>
   <div class="sp-legend"><span><i class="m"></i>마진</span><span><i class="p"></i>패딩</span></div></div>""")
 
-t("radius","style","라운드","Border radius",
-  "모서리를 둥글게 깎는 정도예요. 값이 클수록 더 부드러운 인상이 나요.",
-  "카드 모서리는 24px, 버튼은 12px처럼 둥글게 해 줘",
+t("spacescale","style","스페이싱 스케일","Spacing scale",
+  "모든 여백과 간격을 8의 배수(8px, 16px, 24px 등)처럼 정해진 단위로 맞추는 규칙이에요. 들쭉날쭉한 숫자 대신 같은 자를 쓰면 화면이 정돈돼 보여요.",
+  "모든 간격을 8의 배수 스페이싱 스케일로 맞춰 줘",
+  """<div class="ss-demo" aria-hidden="true">
+  <div><i style="width:8px"></i><span>8</span></div>
+  <div><i style="width:16px"></i><span>16</span></div>
+  <div><i style="width:24px"></i><span>24</span></div>
+  <div><i style="width:32px"></i><span>32</span></div>
+</div>""")
+
+t("radius","style","라운드 · 보더 레디어스","Border radius",
+  "모서리를 둥글게 깎는 정도예요. 보더 레디어스라고도 불러요. 값이 클수록 더 부드러운 인상이 나요.",
+  "카드와 버튼 보더 레디어스를 12px로 통일해 줘",
   """<div class="round-row">
   <span style="border-radius:4px" title="4px"></span>
   <span style="border-radius:12px" title="12px"></span>
@@ -371,7 +399,36 @@ t("font","style","폰트","Font",
   "글꼴은 Pretendard로 하고, 제목은 굵게 크게, 본문은 16px에 줄간격 여유 있게 해 줘",
   """<div class="font-demo"><div class="lg">제목은 굵고 크게</div><div class="md">본문은 조금 작고, 줄간격을 여유 있게 하면 읽기 좋아요.</div></div>""")
 
-assert len(TERMS) == 45, len(TERMS)
+t("hierarchy","style","비주얼 하이어라키","Visual hierarchy",
+  "크기, 굵기, 색으로 무엇을 먼저 볼지 시선 순서를 정하는 규칙이에요. 제목이 설명보다 먼저 눈에 들어오면 화면을 읽기 쉬워져요.",
+  "제목만 키워서 비주얼 하이어라키를 나눠 줘",
+  """<div class="vh-demo">
+  <b>오늘 바로 신청하세요</b>
+  <span>4주 과정, 주 1회 수업</span>
+  <i>자세한 일정은 아래에서 확인해요</i>
+</div>""")
+
+t("contrast","style","명도 대비","Contrast ratio",
+  "글자와 배경의 밝기 차이예요. 본문은 4.5:1 이상이어야 읽기 편해요. 차이가 작으면 글자가 흐려 보여요.",
+  "본문 텍스트 명도 대비를 4.5:1 이상으로 올려 줘",
+  """<div class="ct-demo" data-widget="contrast">
+  <div class="ct-sample low">흐린 글자 2.1:1</div>
+  <div class="ct-sample ok">또렷한 글자 7:1</div>
+  <button type="button" class="mini-btn ghost" data-boost>대비 올려 보기</button>
+</div>""")
+
+t("typescale","style","타입 스케일","Type scale",
+  "제목, 소제목, 본문처럼 글자 크기를 정해진 몇 단계로만 통일해서 쓰는 규칙이에요. 크기가 제각각이면 화면이 산만해 보여요.",
+  "글자 크기를 다섯 단계 타입 스케일로만 써 줘",
+  """<div class="ts-demo">
+  <div class="s1">제목 32</div>
+  <div class="s2">소제목 24</div>
+  <div class="s3">본문 16</div>
+  <div class="s4">보조 14</div>
+  <div class="s5">캡션 12</div>
+</div>""")
+
+assert len(TERMS) == 51, len(TERMS)
 
 SECTION_LABEL = {s[0]: s[1] for s in SECTIONS}
 TAB_COPY = [
@@ -463,7 +520,7 @@ html = f'''<!DOCTYPE html>
 
 <main class="wrap">
   {''.join(grouped)}
-  <div class="empty" id="empty">
+  <div class="empty" id="emptyState">
     <div class="ill" style="font-size:28px">🔍</div>
     <strong>아직 맞는 용어가 없어요</strong>
     다른 단어로 검색해 보거나, 전체를 다시 살펴보세요.
@@ -482,7 +539,7 @@ html = f'''<!DOCTYPE html>
 (function(){{
   const q = document.getElementById('q');
   const box = document.getElementById('searchBox');
-  const empty = document.getElementById('empty');
+  const empty = document.getElementById('emptyState');
   const terms = [...document.querySelectorAll('.term')];
   const sections = [...document.querySelectorAll('.sec')];
   const chips = [...document.querySelectorAll('.chip')];
@@ -671,6 +728,27 @@ html = f'''<!DOCTYPE html>
       frame.classList.toggle('phone', size === 'phone');
       frame.classList.toggle('desk', size === 'desk');
     }}
+
+    const align = e.target.closest('[data-widget="align"]');
+    if (align && e.target.closest('[data-snap]')) {{
+      const on = align.classList.toggle('snapped');
+      const btn = align.querySelector('[data-snap]');
+      if (btn) btn.textContent = on ? '다시 흐트러뜨리기' : '16px에 맞추기';
+    }}
+
+    const contrast = e.target.closest('[data-widget="contrast"]');
+    if (contrast && e.target.closest('[data-boost]')) {{
+      const on = contrast.classList.toggle('boosted');
+      const btn = contrast.querySelector('[data-boost]');
+      if (btn) btn.textContent = on ? '원래 대비로' : '대비 올려 보기';
+    }}
+
+    const aff = e.target.closest('[data-widget="affordance"]');
+    if (aff && e.target.closest('.aff-btn')) {{
+      aff.classList.add('pressed');
+      clearTimeout(aff._t);
+      aff._t = setTimeout(() => aff.classList.remove('pressed'), 420);
+    }}
   }});
 }})();
 </script>
@@ -678,7 +756,7 @@ html = f'''<!DOCTYPE html>
 </html>
 '''
 
-out = Path('/workspace/vibe-coding-terms/index.html')
+out = Path(__file__).resolve().parent / 'index.html'
 out.write_text(html, encoding='utf-8')
 print('terms', len(TERMS))
 print('bytes', out.stat().st_size)
